@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+model Case {
+  id           String      @id @default(cuid())
+  caseNumber   String      @unique
+  customerName String
+  identityName String
+  address      String
+  employer     String
+  documents    String
+  riskFlags    String
+  createdAt    DateTime    @default(now())
+  runs         ReviewRun[]
+  uploadedDocuments UploadedDocument[]
+}
+model ReviewRun {
+  id             String           @id @default(cuid())
+  caseId         String
+  mode           String
+  recommendation String
+  rationale      String
+  status         String
+  findings       String
+  trace          String
+  createdAt      DateTime         @default(now())
+  case           Case             @relation(fields: [caseId], references: [id])
+  decisions      HumanDecision[]
+}
+model HumanDecision {
+  id        String    @id @default(cuid())
+  runId     String
+  decision  String
+  note      String
+  createdAt DateTime  @default(now())
+  run       ReviewRun @relation(fields: [runId], references: [id])
+}
+
+model UploadedDocument {
+  id           String   @id @default(cuid())
+  caseId       String
+  originalName String
+  storedName   String   @unique
+  mimeType     String
+  sizeBytes    Int
+  uploadedAt   DateTime @default(now())
+  case         Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
