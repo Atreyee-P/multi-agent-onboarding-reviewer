@@ -76,3 +76,10 @@ This is an interview/demo application, not a production banking system. Agent lo
 
 ## Security and productionisation
 Use synthetic data only. Before any real deployment, add authentication, role-based access control, encryption in transit and at rest, private production-grade document storage, malware scanning, secrets management, data minimisation and retention controls, immutable audit logs, monitoring, backups, vulnerability testing, policy/compliance review and human oversight. Replace local SQLite with managed PostgreSQL and introduce versioned migrations. Integrate only approved identity and document verification providers.
+## Usage and Permission Notice
+
+This project is developed by Atreyee for educational and assessment purposes.
+
+**Do not copy, redistribute, modify, publish, or use this project or its contents without the owner's prior permission.**
+
+The application uses synthetic data for demonstration and testing only. It is not intended for real banking or customer onboarding decisions.
