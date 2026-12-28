@@ -76,10 +76,3 @@ This is an interview/demo application, not a production banking system. Agent lo
 
 ## Security and productionisation
 Use synthetic data only. Before any real deployment, add authentication, role-based access control, encryption in transit and at rest, private production-grade document storage, malware scanning, secrets management, data minimisation and retention controls, immutable audit logs, monitoring, backups, vulnerability testing, policy/compliance review and human oversight. Replace local SQLite with managed PostgreSQL and introduce versioned migrations. Integrate only approved identity and document verification providers.
-
-## AI assistance disclosure
-
-Development assistance was obtained using ChatGPT for troubleshooting, code suggestions and documentation review. The project owner is responsible for reviewing, understanding, testing and explaining the submitted implementation. Any further AI assistance or external code used during development should be disclosed accurately in the assessment.
-
-## Safe autonomy progression
-Start in shadow mode and compare agent findings with trained reviewers. Measure false positives and false negatives, evaluate drift, define narrow policy thresholds and obtain compliance approval before automating any bounded low-risk path. Keep uncertain or exceptional cases in a human queue. Maintain explainable evidence, audit logs, monitoring, kill switches and rollback.
